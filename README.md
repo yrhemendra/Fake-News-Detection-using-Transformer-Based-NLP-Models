@@ -1,6 +1,6 @@
 # Fake News Detection using Transformer-Based NLP Models
 
-A Natural Language Processing project that classifies news articles as Fake or Real using both traditional Machine Learning models and Transformer-based Deep Learning models.
+A Natural Language Processing project that classifies news articles as **Fake** or **Real** using both traditional Machine Learning models and Transformer-based Deep Learning models.
 
 ---
 
@@ -8,11 +8,10 @@ A Natural Language Processing project that classifies news articles as Fake or R
 
 This project compares classical machine learning algorithms with state-of-the-art Transformer models for fake news detection.
 
-Models Implemented:
-
+**Models Implemented:**
 - Logistic Regression
 - Random Forest
-- BERT
+- BERT (`bert-base-uncased`)
 
 The objective is to evaluate how Transformer architectures outperform traditional machine learning approaches on textual classification tasks.
 
@@ -26,63 +25,87 @@ The objective is to evaluate how Transformer architectures outperform traditiona
 - BERT Fine-tuning
 - Performance Comparison
 - Confusion Matrix
-- Precision
-- Recall
-- F1 Score
-- Accuracy
+- Precision, Recall, F1 Score, Accuracy
 
 ---
 
 ## Dataset
 
-Dataset:
-Fake and Real News Dataset
+**Dataset:** [Fake and Real News Dataset](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset) (Kaggle)
 
-Total Samples:
-≈44,000 news articles
+**Total Samples:** ≈44,000 news articles
+**Classes:** Fake, Real
 
-Classes:
-
-- Fake
-- Real
+Download `Fake.csv` and `True.csv` from Kaggle and place them inside the `data/` folder. See `data/README.md` for details.
 
 ---
 
 ## Tech Stack
 
-Python
-
-PyTorch
-
-Transformers (HuggingFace)
-
-Scikit-learn
-
-Pandas
-
-NumPy
-
-Matplotlib
-
-NLTK
+- Python
+- PyTorch
+- Transformers (HuggingFace)
+- Scikit-learn
+- Pandas / NumPy
+- Matplotlib / Seaborn
+- NLTK
 
 ---
 
-## Models
+## Project Structure
 
-### Logistic Regression
+```text
+fake-news-detection/
+├── data/                     # Place Fake.csv and True.csv here
+│   └── README.md
+├── notebooks/
+│   └── EDA.ipynb             # Exploratory Data Analysis
+├── models/                   # Saved trained models (created at runtime)
+├── results/                  # Confusion matrices, metric reports
+├── src/
+│   ├── data_preprocessing.py # Cleaning, tokenizing, train/test split
+│   ├── train_ml_models.py    # Logistic Regression + Random Forest (TF-IDF)
+│   ├── train_bert.py         # BERT fine-tuning
+│   ├── evaluate.py           # Shared evaluation / plotting utilities
+│   └── predict.py            # Run inference with saved models
+├── requirements.txt
+└── README.md
+```
 
-TF-IDF Vectorization
+---
 
-### Random Forest
+## How to Run
 
-TF-IDF Features
+### 1. Install dependencies
+```bash
+pip install -r requirements.txt
+```
 
-### BERT
+### 2. Add the dataset
+Place `Fake.csv` and `True.csv` inside `data/` (see `data/README.md`).
 
-bert-base-uncased
+### 3. Preprocess the data
+```bash
+python src/data_preprocessing.py
+```
+This creates `data/cleaned_data.csv` and `data/train.csv` / `data/test.csv`.
 
-Fine-tuned for binary classification.
+### 4. Train classical ML models
+```bash
+python src/train_ml_models.py
+```
+Trains Logistic Regression and Random Forest on TF-IDF features, saves models to `models/`, and writes metrics + confusion matrices to `results/`.
+
+### 5. Fine-tune BERT
+```bash
+python src/train_bert.py
+```
+Fine-tunes `bert-base-uncased` for binary classification and saves the model to `models/bert_fake_news/`.
+
+### 6. Run predictions
+```bash
+python src/predict.py --model bert --text "Your news article text here"
+```
 
 ---
 
@@ -94,6 +117,8 @@ Fine-tuned for binary classification.
 | Random Forest | 90% |
 | BERT | 92% |
 
+*(Your actual numbers will depend on preprocessing choices, random seed, and training epochs — re-run the scripts above to reproduce/update this table.)*
+
 ---
 
 ## Evaluation Metrics
@@ -102,17 +127,7 @@ Fine-tuned for binary classification.
 - Precision
 - Recall
 - F1 Score
-
----
-
-## Folder Structure
-
-```text
-src/
-models/
-data/
-notebooks/
-```
+- Confusion Matrix
 
 ---
 
@@ -120,7 +135,7 @@ notebooks/
 
 - RoBERTa
 - DistilBERT
-- Explainable AI
+- Explainable AI (SHAP / LIME)
 - Deployment using Streamlit
 - Multilingual Fake News Detection
 
@@ -128,8 +143,5 @@ notebooks/
 
 ## Author
 
-Hemendra Solanki
-
-M.Tech CSE
-
-NIT Patna
+**Hemendra Solanki**
+M.Tech CSE, NIT Patna

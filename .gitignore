@@ -1,0 +1,37 @@
+# Data
+data/*.csv
+data/Fake.csv
+data/True.csv
+
+# Models (large binary files)
+models/*.pkl
+models/*.joblib
+models/bert_fake_news/
+models/*/pytorch_model.bin
+models/*/model.safetensors
+
+# Results (regenerate on run, keep folder via .gitkeep)
+results/*.png
+results/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
